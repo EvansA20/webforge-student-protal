@@ -1,0 +1,66 @@
+<section class="view" id="viewDashboard" data-view="dashboard">
+  <div class="page-head">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="muted">Your learning overview at a glance.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn" id="markAllDoneBtn">Mark assignments done</button>
+      <button class="btn primary" id="newAnnouncementBtn">Create announcement</button>
+    </div>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Upcoming deadline</div>
+        <div class="pill pill-warn">Today</div>
+      </div>
+      <div class="card-body">
+        <div class="big" id="nextDeadline">Project Proposal</div>
+        <div class="muted" id="nextDeadlineMeta">Due 5:00 PM • Web Development</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Courses in progress</div>
+        <div class="pill pill-ok">Active</div>
+      </div>
+      <div class="card-body">
+        <div class="big" id="activeCourses">4 courses</div>
+        <div class="muted">Keep going—small daily progress helps.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Weekly study time</div>
+        <div class="pill pill-info">Goal</div>
+      </div>
+      <div class="card-body">
+        <div class="big" id="studyTime">12h 30m</div>
+        <div class="muted">Next check-in: tomorrow</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Recent assignments</div>
+        <a href="#" class="card-link" data-route="assignments">View all</a>
+      </div>
+      <div class="list" id="recentAssignments"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Announcements</div>
+        <a href="#" class="card-link" data-route="announcements">All</a>
+      </div>
+      <div class="list" id="recentAnnouncements"></div>
+    </div>
+  </div>
+</section>
+

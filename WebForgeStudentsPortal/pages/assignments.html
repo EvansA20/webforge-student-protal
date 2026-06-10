@@ -1,0 +1,33 @@
+<section class="view" id="viewAssignments" data-view="assignments">
+  <div class="page-head">
+    <div>
+      <h2>Assignments</h2>
+      <p class="muted">Track what’s due and what’s completed.</p>
+    </div>
+    <div class="page-actions">
+      <div class="chip-row">
+        <button class="chip active" type="button" data-assg-filter="all">All</button>
+        <button class="chip" type="button" data-assg-filter="open">Open</button>
+        <button class="chip" type="button" data-assg-filter="done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table" aria-label="Assignments table">
+        <thead>
+          <tr>
+            <th>Assignment</th>
+            <th>Course</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th style="width: 120px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="assignmentsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,22 @@
+{
+  "name": "webforge-student-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "supabase": "supabase",
+    "db:upload": "supabase db query --file supabase/schema.sql --linked",
+    "test": "python3 -m unittest tests/test_portal_static.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "supabase": "^2.98.2"
+  }
+}

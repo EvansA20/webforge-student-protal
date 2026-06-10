@@ -1,0 +1,211 @@
+export const studentRegistrations = [
+  {
+    timestamp: "2026-02-13T09:31:24+01:00",
+    username: "samshazon@gmail.com",
+    name: "Sharon Samson",
+    is_student: true,
+    institution_name: "Ladoke Akintola University of Technology",
+    interested_course: "Frontend",
+    whatsapp_number: "9169315036",
+    department: "Cyber security",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-02-13T10:02:39+01:00",
+    username: "metacourier1@gmail.com",
+    name: "Fikayomi Christopher Ojo",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Full stack",
+    whatsapp_number: "8077549692",
+    department: "Cybersecurity science",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-13T10:29:25+01:00",
+    username: "ogundarebowofoluwa2007@gmail.com",
+    name: "Ogundare Bowofoluwa",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Full stack",
+    whatsapp_number: "9063737072",
+    department: "Cyber security",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-02-15T13:33:33+01:00",
+    username: "yusuffmuizah@gmail.com",
+    name: "Yusuff Muizah",
+    is_student: true,
+    institution_name: "Ladoke Akintola University Of Technology",
+    interested_course: "Full stack",
+    whatsapp_number: "9129386133",
+    department: "Cyber Security Science",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-15T14:24:31+01:00",
+    username: "hakeembasit272@gmail.com",
+    name: "Akeem Bashit",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Frontend",
+    whatsapp_number: "9075903833",
+    department: "CSS",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-02-17T18:13:53+01:00",
+    username: "ajanishukuroholamide@gmail.com",
+    name: "Ajani Shukuroh",
+    is_student: true,
+    institution_name: "LAUTECH",
+    interested_course: "Full stack",
+    whatsapp_number: "9068566420",
+    department: "Cybersecurity science",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-17T18:15:38+01:00",
+    username: "jayeonaayomide@gmail.com",
+    name: "Ayomide Jayeona",
+    is_student: true,
+    institution_name: "Atiba",
+    interested_course: "Frontend",
+    whatsapp_number: "9036518761",
+    department: "Computer science",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-17T19:56:58+01:00",
+    username: "graceadunola633@gmail.com",
+    name: "Adesina Peace",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Frontend",
+    whatsapp_number: "8135510780",
+    department: "Cyber security",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-02-18T07:38:42+01:00",
+    username: "jacinthjerry@gmail.com",
+    name: "Jeremiah Oluwanifemi",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Full stack",
+    whatsapp_number: "9162544363",
+    department: "CSS",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-18T22:04:41+01:00",
+    username: "adeyemiolagunju001@gmail.com",
+    name: "Olagunju Adeyemi Samuel",
+    is_student: true,
+    institution_name: "Ladoke Akintola University of Technology",
+    interested_course: "Frontend",
+    whatsapp_number: "9151066962",
+    department: "Cybersecurity",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-18T22:16:13+01:00",
+    username: "abdulazizaliyah06@gmail.com",
+    name: "Abdulaziz Aliyah Ayomide",
+    is_student: true,
+    institution_name: "Ladoke Akintola University of Technology",
+    interested_course: "Full stack",
+    whatsapp_number: "8067733494",
+    department: "Cyber security science",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-18T23:55:26+01:00",
+    username: "adekunleabdulhameed15@gmail.com",
+    name: "Adekunle Abdulhameed Ademola",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Backend",
+    whatsapp_number: "9160419462",
+    department: "Cybersecurity",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-20T10:08:16+01:00",
+    username: "testimonyisrael353@gmail.com",
+    name: "Olatunji Testimony Israel",
+    is_student: true,
+    institution_name: "Ladoke akintola university",
+    interested_course: "Full stack",
+    whatsapp_number: "09015037316 / 08165473316",
+    department: "Cyber security science",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-02-20T13:56:03+01:00",
+    username: "adebayoismail012@gmail.com",
+    name: "Adebayo Ismail",
+    is_student: true,
+    institution_name: "Ladoke Akintola University of Technology",
+    interested_course: "Frontend",
+    whatsapp_number: "9017124307",
+    department: "Cyber Security",
+    prior_web_dev_understanding: true
+  },
+  {
+    timestamp: "2026-02-26T20:07:40+01:00",
+    username: "adelolapeter331@gmail.com",
+    name: "Peter Adelola Joseph",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Frontend",
+    whatsapp_number: "8130877248",
+    department: "Animal production and health",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-05-13T12:50:00+01:00",
+    username: "olaitanp72@gmail.com",
+    name: "Olaitan Peace Bolade",
+    is_student: true,
+    institution_name: "Ladoke Akintola University of Technology",
+    interested_course: "Full stack",
+    whatsapp_number: "7049636894",
+    department: "Cyber security",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-05-13T12:59:11+01:00",
+    username: "isaacfaramade25@gmail.com",
+    name: "FARAMADE ISAAC AYOBAMI",
+    is_student: true,
+    institution_name: "Lautech",
+    interested_course: "Full stack",
+    whatsapp_number: "8146901061",
+    department: "Computer science",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-05-13T12:59:58+01:00",
+    username: "adekunleemmanueltoluwalope@gmail.com",
+    name: "Adekunle Emmanuel toluwalope",
+    is_student: true,
+    institution_name: "LADOKE AKINTOLA UNIVERSITY OF TECHNOLOGY",
+    interested_course: "Full stack",
+    whatsapp_number: "9053410562",
+    department: "Cyber security",
+    prior_web_dev_understanding: false
+  },
+  {
+    timestamp: "2026-05-13T13:17:10+01:00",
+    username: "aremufavour075@gmail.com",
+    name: "AREMU FAVOUR OLUWAPELUMI",
+    is_student: true,
+    institution_name: "LAUTECH",
+    interested_course: "Full stack",
+    whatsapp_number: "9067682359",
+    department: "Computer science",
+    prior_web_dev_understanding: false
+  }
+];

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebForge Students Portal</title>
+  <meta name="description" content="WebForge Students Portal - Dashboard, Courses, Assignments, Timetable, Announcements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">WF</div>
+        <div class="brand-text">
+          <div class="brand-title">WebForge</div>
+          <div class="brand-subtitle">Students Portal</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search">
+          <input id="globalSearch" type="search" placeholder="Search courses, assignments..." aria-label="Search" />
+        </div>
+
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <span class="icon" aria-hidden="true">☾</span>
+        </button>
+
+        <button class="profile" id="profileBtn" aria-label="Open profile menu">
+          <span class="avatar" aria-hidden="true">A</span>
+          <span class="profile-name" id="profileName">Alex</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Layout -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Navigation">
+        <nav class="nav">
+          <a class="nav-link active" href="#" data-route="dashboard">
+            <span class="nav-ico" aria-hidden="true">🏠</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#" data-route="courses">
+            <span class="nav-ico" aria-hidden="true">📚</span>
+            <span>Courses</span>
+          </a>
+          <a class="nav-link" href="#" data-route="assignments">
+            <span class="nav-ico" aria-hidden="true">📝</span>
+            <span>Assignments</span>
+            <span class="badge" id="assignmentBadge">3</span>
+          </a>
+          <a class="nav-link" href="#" data-route="timetable">
+            <span class="nav-ico" aria-hidden="true">🗓️</span>
+            <span>Timetable</span>
+          </a>
+          <a class="nav-link" href="#" data-route="announcements">
+            <span class="nav-ico" aria-hidden="true">📣</span>
+            <span>Announcements</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="quick-stats">
+            <div class="stat">
+              <div class="stat-label">Streak</div>
+              <div class="stat-value" id="streak">7 days</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Progress</div>
+              <div class="stat-value" id="progress">68%</div>
+            </div>
+          </div>
+
+          <button class="link-btn" id="logoutBtn">Log out</button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <!-- Login card (shown until signed-in) -->
+        <section class="auth" id="authView" aria-label="Login">
+          <div class="auth-card">
+
+            <div class="auth-header">
+              <h1>Welcome back</h1>
+              <p>Sign in to access your courses and assignments.</p>
+            </div>
+
+            <form id="loginForm" class="form" autocomplete="on">
+              <label class="field">
+                <span>Email</span>
+                <input required type="email" name="email" placeholder="you@webforge.edu" />
+              </label>
+
+              <label class="field">
+                <span>Password</span>
+                <input required type="password" name="password" placeholder="••••••••" />
+              </label>
+
+              <button class="btn primary" type="submit">Sign in</button>
+              <div class="auth-links">
+                <a href="#" id="demoLogin">Use demo account</a>
+                <a href="#">Forgot password?</a>
+              </div>
+
+              <p class="fineprint">This is a frontend prototype. Data is stored locally for demo purposes.</p>
+            </form>
+          </div>
+        </section>
+
+        <!-- Dynamic views mount point -->
+        <div id="viewsRoot"></div>
+      </main>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker" id="modalKicker">Create</div>
+            <h3 id="modalTitle">Announcement</h3>
+          </div>
+          <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+        </div>
+
+        <form id="announcementForm" class="form">
+          <label class="field">
+            <span>Title</span>
+            <input required type="text" id="annTitle" placeholder="e.g., Assignment 2 published" />
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea required id="annMessage" rows="5" placeholder="Write the announcement details..." ></textarea>
+          </label>
+          <label class="field">
+            <span>Audience</span>
+            <select id="annAudience">
+              <option value="all">All students</option>
+              <option value="course">Specific course</option>
+              <option value="instructor">Instructors</option>
+            </select>
+          </label>
+
+          <div class="modal-actions">
+            <button class="btn" type="button" id="cancelBtn">Cancel</button>
+            <button class="btn primary" type="submit">Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
+

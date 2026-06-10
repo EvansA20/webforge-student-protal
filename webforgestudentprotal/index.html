@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebForge Student Portal</title>
+  <style>
+    :root {
+      --ink: #182033;
+      --muted: #657085;
+      --line: #dfe5ee;
+      --surface: #ffffff;
+      --soft: #f5f7fb;
+      --nav: #121827;
+      --nav-2: #1b2436;
+      --accent: #0f8b8d;
+      --accent-2: #f5b841;
+      --danger: #dc4c64;
+      --success: #16885c;
+      --shadow: 0 18px 40px rgba(24, 32, 51, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      background: #eef4f7;
+    }
+
+    .login-visual {
+      position: relative;
+      overflow: hidden;
+      padding: 52px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(18, 24, 39, 0.92), rgba(15, 139, 141, 0.82)),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80") center/cover;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--accent-2);
+      color: #111827;
+      font-weight: 900;
+    }
+
+    .login-copy {
+      max-width: 660px;
+      margin-top: 19vh;
+    }
+
+    .login-copy h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .login-copy p {
+      max-width: 560px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .login-panel {
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: var(--surface);
+    }
+
+    .login-card {
+      width: min(100%, 420px);
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-card h2,
+    .view-title h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .login-card p,
+    .view-title p,
+    .muted {
+      color: var(--muted);
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 750;
+      color: #384359;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 800;
+    }
+
+    .btn.secondary {
+      color: var(--ink);
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .btn.warning {
+      color: #121827;
+      background: var(--accent-2);
+    }
+
+    .btn.full {
+      width: 100%;
+    }
+
+    .demo-hint {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5f7fb;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      background: var(--nav);
+      color: #fff;
+    }
+
+    .sidebar .brand-lockup {
+      padding: 0 8px 18px;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px;
+      color: #c9d3e5;
+      background: transparent;
+      text-align: left;
+      font-weight: 750;
+    }
+
+    .nav-button.active,
+    .nav-button:hover {
+      color: #fff;
+      background: var(--nav-2);
+    }
+
+    .nav-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .student-mini {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--nav-2);
+    }
+
+    .student-mini strong {
+      display: block;
+    }
+
+    .student-mini span {
+      color: #aeb9cd;
+      font-size: 13px;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 18px 26px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 247, 251, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notification {
+      min-width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      position: relative;
+    }
+
+    .notification::after {
+      content: attr(data-count);
+      position: absolute;
+      right: -6px;
+      top: -7px;
+      min-width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .content {
+      padding: 26px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .view-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .two-col {
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+      align-items: start;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(24, 32, 51, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .stat-card {
+      min-height: 126px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .toolbar .search-box {
+      max-width: 320px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .item-meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef4f7;
+      color: #2f6070;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .badge.success {
+      color: #126344;
+      background: #e6f7ef;
+    }
+
+    .badge.warning {
+      color: #7d5408;
+      background: #fff3cf;
+    }
+
+    .badge.danger {
+      color: #8f2638;
+      background: #ffe8ed;
+    }
+
+    .progress {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e9eef6;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .course-code {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #475268;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: #f8fafc;
+    }
+
+    .assignment-check {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--accent);
+      background: #fff;
+      font-weight: 900;
+    }
+
+    .assignment-check.done {
+      color: #fff;
+      border-color: var(--success);
+      background: var(--success);
+    }
+
+    .schedule-day {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .profile-grid {
+      grid-template-columns: 320px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: 360px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--nav);
+      box-shadow: var(--shadow);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: 180ms ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .login-screen,
+      .app-shell,
+      .two-col,
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-visual {
+        min-height: 420px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 30;
+        width: 282px;
+        transform: translateX(-102%);
+        transition: transform 180ms ease;
+      }
+
+      body.nav-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .mobile-menu {
+        display: inline-flex;
+      }
+
+      .stats,
+      .three-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .login-visual,
+      .login-panel,
+      .content,
+      .topbar {
+        padding: 18px;
+      }
+
+      .login-copy {
+        margin-top: 90px;
+      }
+
+      .stats,
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .view-title,
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .top-actions,
+      .toolbar {
+        width: 100%;
+      }
+
+      .toolbar .search-box,
+      .toolbar select {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-visual">
+      <div class="brand-lockup">
+        <span class="brand-mark">WF</span>
+        <span>WebForge</span>
+      </div>
+      <div class="login-copy">
+        <h1>WebForge Student Portal</h1>
+        <p>Track your courses, announcements, deadlines, resources, grades, and profile from one focused academic workspace.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form class="login-card" id="loginForm">
+        <h2>Student Sign In</h2>
+        <p>Use the demo account or enter any student name to start.</p>
+        <div class="field">
+          <label for="studentNameInput">Student name</label>
+          <input id="studentNameInput" value="Ada Martins" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="studentIdInput">Student ID</label>
+          <input id="studentIdInput" value="WF-2407" autocomplete="username" required>
+        </div>
+        <button class="btn full" type="submit">Enter Portal</button>
+        <div class="demo-hint">When opened through the Node server, your portal syncs with Supabase. If opened directly as a file, demo mode uses localStorage.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <span class="brand-mark">WF</span>
+        <span>WebForge</span>
+      </div>
+      <nav class="nav-list" aria-label="Student portal">
+        <button class="nav-button active" data-view="dashboard"><span class="nav-icon">D</span>Dashboard</button>
+        <button class="nav-button" data-view="announcements"><span class="nav-icon">A</span>Announcements</button>
+        <button class="nav-button" data-view="courses"><span class="nav-icon">C</span>Courses</button>
+        <button class="nav-button" data-view="assignments"><span class="nav-icon">T</span>Assignments</button>
+        <button class="nav-button" data-view="schedule"><span class="nav-icon">S</span>Schedule</button>
+        <button class="nav-button" data-view="resources"><span class="nav-icon">R</span>Resources</button>
+        <button class="nav-button" data-view="grades"><span class="nav-icon">G</span>Grades</button>
+        <button class="nav-button" data-view="students"><span class="nav-icon">S</span>Students</button>
+        <button class="nav-button" data-view="admin"><span class="nav-icon">A</span>Admin</button>
+        <button class="nav-button" data-view="staff"><span class="nav-icon">F</span>Staff</button>
+        <button class="nav-button" data-view="profile"><span class="nav-icon">P</span>Profile</button>
+      </nav>
+      <div class="student-mini">
+        <strong id="miniStudentName">Ada Martins</strong>
+        <span id="miniStudentId">WF-2407</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="btn secondary mobile-menu" id="mobileMenuBtn" type="button">Menu</button>
+        <div>
+          <strong id="currentViewName">Dashboard</strong>
+          <div class="muted" id="todayText">Today</div>
+        </div>
+        <div class="top-actions">
+          <button class="notification" type="button" data-count="3" title="Unread notifications">!</button>
+          <button class="btn secondary" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="view-title">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Welcome back, <span id="dashboardStudentName">Ada</span>. Here is your academic snapshot.</p>
+            </div>
+            <button class="btn warning" data-jump="assignments" type="button">Review Tasks</button>
+          </div>
+          <div class="grid stats" id="statCards"></div>
+          <div class="grid two-col" style="margin-top: 16px;">
+            <div class="card">
+              <h3>Upcoming Assignments</h3>
+              <div class="list" id="dashboardAssignments"></div>
+            </div>
+            <div class="card">
+              <h3>Latest Announcements</h3>
+              <div class="list" id="dashboardAnnouncements"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-announcements">
+          <div class="view-title">
+            <div>
+              <h1>Announcements</h1>
+              <p>Read school updates and create class reminders.</p>
+            </div>
+          </div>
+          <div class="grid two-col">
+            <div class="card">
+              <div class="toolbar">
+                <input class="search-box" id="announcementSearch" placeholder="Search announcements">
+                <select id="announcementFilter">
+                  <option value="all">All categories</option>
+                  <option value="Academic">Academic</option>
+                  <option value="Event">Event</option>
+                  <option value="Finance">Finance</option>
+                </select>
+              </div>
+              <div class="list" id="announcementList"></div>
+            </div>
+            <form class="card" id="announcementForm">
+              <h3>Post Reminder</h3>
+              <div class="field">
+                <label for="announcementTitle">Title</label>
+                <input id="announcementTitle" required>
+              </div>
+              <div class="field">
+                <label for="announcementCategory">Category</label>
+                <select id="announcementCategory">
+                  <option>Academic</option>
+                  <option>Event</option>
+                  <option>Finance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="announcementBody">Message</label>
+                <textarea id="announcementBody" rows="5" required></textarea>
+              </div>
+              <button class="btn full" type="submit">Add Announcement</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-courses">
+          <div class="view-title">
+            <div>
+              <h1>Courses</h1>
+              <p>Monitor active modules, instructors, and completion progress.</p>
+            </div>
+          </div>
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="view" id="view-assignments">
+          <div class="view-title">
+            <div>
+              <h1>Assignments</h1>
+              <p>Track submissions and mark work as completed.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <input class="search-box" id="assignmentSearch" placeholder="Search assignments">
+              <select id="assignmentFilter">
+                <option value="all">All statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Submitted">Submitted</option>
+              </select>
+            </div>
+            <div class="list" id="assignmentList"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-schedule">
+          <div class="view-title">
+            <div>
+              <h1>Schedule</h1>
+              <p>Your weekly class and lab timetable.</p>
+            </div>
+          </div>
+          <div class="card" id="scheduleList"></div>
+        </section>
+
+        <section class="view" id="view-resources">
+          <div class="view-title">
+            <div>
+              <h1>Resources</h1>
+              <p>Quick access to materials, tools, and study links.</p>
+            </div>
+          </div>
+          <div class="grid three-col" id="resourceGrid"></div>
+        </section>
+
+        <section class="view" id="view-grades">
+          <div class="view-title">
+            <div>
+              <h1>Grades</h1>
+              <p>Review your course performance and credit load.</p>
+            </div>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Score</th>
+                  <th>Grade</th>
+                  <th>Credits</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="gradeTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-students">
+          <div class="view-title">
+            <div>
+              <h1>Students</h1>
+              <p>Registration records from the WebForge course interest form.</p>
+            </div>
+            <button class="btn secondary" id="refreshStudentsBtn" type="button">Refresh</button>
+          </div>
+          <div class="grid stats" id="studentStats"></div>
+          <div class="card table-wrap" style="margin-top: 16px;">
+            <div class="toolbar">
+              <input class="search-box" id="studentSearch" placeholder="Search name, email, school, or department">
+              <select id="courseFilter">
+                <option value="all">All courses</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Full stack">Full stack</option>
+                <option value="Backend">Backend</option>
+              </select>
+              <select id="understandingFilter">
+                <option value="all">All experience levels</option>
+                <option value="yes">Understands web dev</option>
+                <option value="no">New to web dev</option>
+              </select>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Institution</th>
+                  <th>Department</th>
+                  <th>WhatsApp</th>
+                  <th>Web Dev Before</th>
+                </tr>
+              </thead>
+              <tbody id="studentDirectory"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-admin">
+          <div class="view-title">
+            <div>
+              <h1>Admin Center</h1>
+              <p>Upload results, publish information, and manage student and staff communication.</p>
+            </div>
+          </div>
+          <div class="grid stats" id="adminStats"></div>
+          <div class="grid two-col" style="margin-top: 16px;">
+            <form class="card" id="adminInfoForm">
+              <h3>Publish Information</h3>
+              <div class="field">
+                <label for="adminInfoTitle">Title</label>
+                <input id="adminInfoTitle" required>
+              </div>
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="adminInfoAudience">Audience</label>
+                  <select id="adminInfoAudience">
+                    <option>All</option>
+                    <option>Students</option>
+                    <option>Staff</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="adminInfoCategory">Category</label>
+                  <select id="adminInfoCategory">
+                    <option>General</option>
+                    <option>Academic</option>
+                    <option>Results</option>
+                    <option>Finance</option>
+                    <option>Event</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="adminInfoBody">Message</label>
+                <textarea id="adminInfoBody" rows="5" required></textarea>
+              </div>
+              <button class="btn full" type="submit">Publish Information</button>
+            </form>
+
+            <form class="card" id="adminResultForm">
+              <h3>Upload Result</h3>
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="resultStudentName">Student name</label>
+                  <input id="resultStudentName" required>
+                </div>
+                <div class="field">
+                  <label for="resultStudentEmail">Student email</label>
+                  <input id="resultStudentEmail" type="email">
+                </div>
+                <div class="field">
+                  <label for="resultCourse">Course</label>
+                  <select id="resultCourse">
+                    <option>Frontend</option>
+                    <option>Full stack</option>
+                    <option>Backend</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="resultScore">Score</label>
+                  <input id="resultScore" type="number" min="0" max="100" required>
+                </div>
+                <div class="field">
+                  <label for="resultGrade">Grade</label>
+                  <input id="resultGrade" placeholder="A, B+, C" required>
+                </div>
+                <div class="field">
+                  <label for="resultUploader">Uploaded by</label>
+                  <input id="resultUploader" value="Admin Office" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="resultRemarks">Remarks</label>
+                <textarea id="resultRemarks" rows="4"></textarea>
+              </div>
+              <button class="btn full" type="submit">Upload Result</button>
+            </form>
+          </div>
+          <div class="grid two-col" style="margin-top: 16px;">
+            <div class="card">
+              <h3>Recent Information</h3>
+              <div class="list" id="adminInfoList"></div>
+            </div>
+            <div class="card">
+              <h3>Uploaded Results</h3>
+              <div class="list" id="adminResultList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-staff">
+          <div class="view-title">
+            <div>
+              <h1>Staff Portal</h1>
+              <p>Staff can review their courses, receive admin information, and send updates.</p>
+            </div>
+          </div>
+          <div class="grid three-col" id="staffCards"></div>
+          <div class="grid two-col" style="margin-top: 16px;">
+            <form class="card" id="staffUpdateForm">
+              <h3>Send Staff Update</h3>
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="staffUpdateName">Staff name</label>
+                  <select id="staffUpdateName"></select>
+                </div>
+                <div class="field">
+                  <label for="staffUpdateCourse">Course</label>
+                  <input id="staffUpdateCourse" value="General" required>
+                </div>
+                <div class="field">
+                  <label for="staffUpdateAudience">Audience</label>
+                  <select id="staffUpdateAudience">
+                    <option>Students</option>
+                    <option>Staff</option>
+                    <option>All</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="staffUpdateMessage">Message</label>
+                <textarea id="staffUpdateMessage" rows="5" required></textarea>
+              </div>
+              <button class="btn full" type="submit">Send Update</button>
+            </form>
+            <div class="card">
+              <h3>Staff Updates</h3>
+              <div class="list" id="staffUpdateList"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 16px;">
+            <h3>Information for Staff</h3>
+            <div class="list" id="staffInfoList"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="view-title">
+            <div>
+              <h1>Profile</h1>
+              <p>Update student contact details and preferences.</p>
+            </div>
+          </div>
+          <div class="grid profile-grid">
+            <div class="card">
+              <div class="avatar" id="profileAvatar">AM</div>
+              <h3 id="profileCardName">Ada Martins</h3>
+              <p class="muted" id="profileCardMeta">WF-2407 · Frontend Engineering</p>
+            </div>
+            <form class="card" id="profileForm">
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="profileName">Full name</label>
+                  <input id="profileName" required>
+                </div>
+                <div class="field">
+                  <label for="profileId">Student ID</label>
+                  <input id="profileId" required readonly>
+                </div>
+                <div class="field">
+                  <label for="profileProgram">Program</label>
+                  <input id="profileProgram" required>
+                </div>
+              </div>
+              <div class="grid three-col">
+                <div class="field">
+                  <label for="profileEmail">Email</label>
+                  <input id="profileEmail" type="email" required>
+                </div>
+                <div class="field">
+                  <label for="profilePhone">Phone</label>
+                  <input id="profilePhone" required>
+                </div>
+                <div class="field">
+                  <label for="profileLevel">Level</label>
+                  <select id="profileLevel">
+                    <option>100 Level</option>
+                    <option>200 Level</option>
+                    <option>300 Level</option>
+                    <option>400 Level</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn" type="submit">Save Profile</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "webforgeStudentPortalState";
+    const API_BASE = location.protocol === "file:" ? "" : "/api";
+
+    const defaultState = {
+      authenticated: false,
+      profile: {
+        name: "Ada Martins",
+        id: "WF-2407",
+        program: "Frontend Engineering",
+        email: "ada.martins@webforge.edu",
+        phone: "+234 801 245 7782",
+        level: "300 Level"
+      },
+      announcements: [
+        { id: 1, title: "Project defense timetable released", category: "Academic", body: "Final project defenses begin on Monday. Check your assigned room before 8:00 AM.", date: "May 17, 2026" },
+        { id: 2, title: "WebForge demo day", category: "Event", body: "Student teams will present live web products to invited reviewers this Friday.", date: "May 15, 2026" },
+        { id: 3, title: "Second installment reminder", category: "Finance", body: "Students with outstanding balances should clear payments before examination clearance.", date: "May 12, 2026" }
+      ],
+      courses: [
+        { code: "WFG 301", title: "Advanced HTML and CSS", instructor: "Mrs. Evelyn Okoro", progress: 86, status: "Active" },
+        { code: "WFG 318", title: "JavaScript Application Design", instructor: "Mr. Chinedu Nwosu", progress: 72, status: "Active" },
+        { code: "WFG 325", title: "UI Systems and Accessibility", instructor: "Dr. Miriam Bello", progress: 64, status: "Active" },
+        { code: "WFG 340", title: "Portfolio Studio", instructor: "Engr. Samuel Hart", progress: 58, status: "Workshop" }
+      ],
+      assignments: [
+        { id: 1, title: "Responsive portal layout", course: "WFG 301", due: "May 20, 2026", status: "Pending", priority: "High" },
+        { id: 2, title: "LocalStorage state exercise", course: "WFG 318", due: "May 22, 2026", status: "Pending", priority: "Medium" },
+        { id: 3, title: "Accessibility audit report", course: "WFG 325", due: "May 25, 2026", status: "Submitted", priority: "Low" },
+        { id: 4, title: "Portfolio case study draft", course: "WFG 340", due: "May 29, 2026", status: "Pending", priority: "Medium" }
+      ],
+      schedule: [
+        { day: "Monday", time: "09:00", title: "Advanced HTML and CSS", room: "Lab A" },
+        { day: "Tuesday", time: "11:00", title: "JavaScript Application Design", room: "Studio 2" },
+        { day: "Wednesday", time: "10:00", title: "UI Systems and Accessibility", room: "Room 204" },
+        { day: "Friday", time: "13:00", title: "Portfolio Studio", room: "Innovation Hall" }
+      ],
+      resources: [
+        { title: "Course Handbook", type: "PDF", description: "Academic policies, course outlines, and grading rules." },
+        { title: "Code Playground", type: "Tool", description: "Practice snippets for HTML, CSS, and JavaScript tasks." },
+        { title: "Student Support", type: "Help", description: "Academic advising, payment support, and technical help desk." }
+      ],
+      grades: [
+        { course: "WFG 301", score: 88, grade: "A", credits: 3, remarks: "Excellent layout execution" },
+        { course: "WFG 318", score: 79, grade: "B+", credits: 4, remarks: "Strong application logic" },
+        { course: "WFG 325", score: 74, grade: "B", credits: 3, remarks: "Good accessibility coverage" },
+        { course: "WFG 340", score: 81, grade: "A-", credits: 2, remarks: "Portfolio is improving" }
+      ],
+      registrations: [],
+      staffMembers: [
+        { id: 1, name: "Mrs. Evelyn Okoro", role: "Lead Instructor", course: "WFG 301", email: "evelyn.okoro@webforge.edu", phone: "+234 801 111 2301" },
+        { id: 2, name: "Mr. Chinedu Nwosu", role: "JavaScript Instructor", course: "WFG 318", email: "chinedu.nwosu@webforge.edu", phone: "+234 802 222 1944" },
+        { id: 3, name: "Dr. Miriam Bello", role: "Accessibility Reviewer", course: "WFG 325", email: "miriam.bello@webforge.edu", phone: "+234 803 333 5102" }
+      ],
+      informationPosts: [
+        { id: 1, title: "Orientation for new WebForge cohort", audience: "All", category: "Academic", body: "All students and staff should attend the orientation briefing by 10:00 AM.", date: "2026-06-09" },
+        { id: 2, title: "Staff grading window", audience: "Staff", category: "Results", body: "Staff can upload reviewed scores before the weekly progress report is published.", date: "2026-06-09" }
+      ],
+      resultUploads: [
+        { id: 1, student_name: "Sharon Samson", student_email: "samshazon@gmail.com", course: "Frontend", score: 82, grade: "A-", remarks: "Strong CSS structure and layout discipline.", uploaded_by: "Admin Office", date: "2026-06-09" },
+        { id: 2, student_name: "Fikayomi Christopher Ojo", student_email: "metacourier1@gmail.com", course: "Full stack", score: 78, grade: "B+", remarks: "Good backend flow; keep improving deployment notes.", uploaded_by: "Admin Office", date: "2026-06-09" }
+      ],
+      staffUpdates: [
+        { id: 1, staff_name: "Mrs. Evelyn Okoro", course: "WFG 301", audience: "Students", message: "Bring your responsive layout draft to the next lab.", date: "2026-06-09" }
+      ]
+    };
+
+    let state = seedPortalData();
+
+    const qs = (selector) => document.querySelector(selector);
+    const qsa = (selector) => Array.from(document.querySelectorAll(selector));
+
+    function seedPortalData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+        return structuredClone(defaultState);
+      }
+
+      try {
+        return { ...structuredClone(defaultState), ...JSON.parse(saved) };
+      } catch {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+        return structuredClone(defaultState);
+      }
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function apiFetch(path, options = {}) {
+      if (!API_BASE) return null;
+
+      const response = await fetch(`${API_BASE}${path}`, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || "Portal API request failed.");
+      }
+      return payload;
+    }
+
+    function replaceState(nextState) {
+      state = { ...structuredClone(defaultState), ...nextState, authenticated: true };
+      persist();
+      renderShell();
+    }
+
+    function showToast(message) {
+      const toast = qs("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function initials(name) {
+      return name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    function statusClass(value) {
+      if (value === "Submitted" || value === "Active") return "success";
+      if (value === "High" || value === "Pending") return "danger";
+      return "warning";
+    }
+
+    function renderShell() {
+      const firstName = state.profile.name.split(" ")[0];
+      qs("#miniStudentName").textContent = state.profile.name;
+      qs("#miniStudentId").textContent = state.profile.id;
+      qs("#dashboardStudentName").textContent = firstName;
+      qs("#todayText").textContent = new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(new Date());
+      renderDashboard();
+      renderAnnouncements();
+      renderCourses();
+      renderAssignments();
+      renderSchedule();
+      renderResources();
+      renderGrades();
+      renderStudents();
+      renderAdmin();
+      renderStaff();
+      renderProfile();
+    }
+
+    function renderDashboard() {
+      const pending = state.assignments.filter((item) => item.status === "Pending").length;
+      const submitted = state.assignments.filter((item) => item.status === "Submitted").length;
+      const average = Math.round(state.grades.reduce((sum, grade) => sum + grade.score, 0) / state.grades.length);
+      const progress = Math.round(state.courses.reduce((sum, course) => sum + course.progress, 0) / state.courses.length);
+
+      qs("#statCards").innerHTML = [
+        ["Active Courses", state.courses.length, `${progress}% average progress`],
+        ["Pending Tasks", pending, `${submitted} submitted`],
+        ["Grade Average", `${average}%`, "Across current courses"],
+        ["Announcements", state.announcements.length, "Latest school updates"]
+      ].map(([label, value, note]) => `
+        <article class="card stat-card">
+          <div class="stat-label">${label}</div>
+          <div class="stat-value">${value}</div>
+          <div class="stat-note">${note}</div>
+        </article>
+      `).join("");
+
+      qs("#dashboardAssignments").innerHTML = state.assignments.slice(0, 3).map(assignmentTemplate).join("");
+      qs("#dashboardAnnouncements").innerHTML = state.announcements.slice(0, 3).map(announcementTemplate).join("");
+    }
+
+    function announcementTemplate(item) {
+      return `
+        <article class="item">
+          <div class="item-row">
+            <h4 class="item-title">${item.title}</h4>
+            <span class="badge">${item.category}</span>
+          </div>
+          <div class="item-meta">${item.date}</div>
+          <p class="item-meta">${item.body}</p>
+        </article>
+      `;
+    }
+
+    function renderAnnouncements() {
+      const search = qs("#announcementSearch")?.value.toLowerCase() || "";
+      const filter = qs("#announcementFilter")?.value || "all";
+      const items = state.announcements.filter((item) => {
+        const matchesSearch = `${item.title} ${item.body}`.toLowerCase().includes(search);
+        const matchesFilter = filter === "all" || item.category === filter;
+        return matchesSearch && matchesFilter;
+      });
+      qs("#announcementList").innerHTML = items.length ? items.map(announcementTemplate).join("") : `<p class="muted">No announcements match this filter.</p>`;
+    }
+
+    function renderCourses() {
+      qs("#courseGrid").innerHTML = state.courses.map((course) => `
+        <article class="card course-card">
+          <div class="item-row">
+            <span class="course-code">${course.code}</span>
+            <span class="badge ${statusClass(course.status)}">${course.status}</span>
+          </div>
+          <h3>${course.title}</h3>
+          <div class="item-meta">${course.instructor}</div>
+          <div class="progress" aria-label="${course.progress}% complete"><span style="--value: ${course.progress}%"></span></div>
+          <div class="item-meta">${course.progress}% complete</div>
+        </article>
+      `).join("");
+    }
+
+    function assignmentTemplate(item) {
+      return `
+        <article class="item">
+          <div class="item-row">
+            <div>
+              <h4 class="item-title">${item.title}</h4>
+              <div class="item-meta">${item.course} · Due ${item.due}</div>
+            </div>
+            <button class="assignment-check ${item.status === "Submitted" ? "done" : ""}" onclick="toggleAssignment(${item.id})" type="button" title="Toggle assignment status">${item.status === "Submitted" ? "✓" : ""}</button>
+          </div>
+          <div class="item-row">
+            <span class="badge ${statusClass(item.status)}">${item.status}</span>
+            <span class="badge ${statusClass(item.priority)}">${item.priority}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAssignments() {
+      const search = qs("#assignmentSearch")?.value.toLowerCase() || "";
+      const filter = qs("#assignmentFilter")?.value || "all";
+      const items = state.assignments.filter((item) => {
+        const matchesSearch = `${item.title} ${item.course}`.toLowerCase().includes(search);
+        const matchesFilter = filter === "all" || item.status === filter;
+        return matchesSearch && matchesFilter;
+      });
+      qs("#assignmentList").innerHTML = items.length ? items.map(assignmentTemplate).join("") : `<p class="muted">No assignments match this filter.</p>`;
+    }
+
+    async function toggleAssignment(id) {
+      const assignment = state.assignments.find((item) => item.id === id);
+      assignment.status = assignment.status === "Submitted" ? "Pending" : "Submitted";
+      persist();
+      renderDashboard();
+      renderAssignments();
+      try {
+        const payload = await apiFetch(`/assignments/${encodeURIComponent(state.profile.id)}/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({ status: assignment.status })
+        });
+        if (payload) replaceState(payload);
+        showToast(`${assignment.title} marked ${assignment.status.toLowerCase()}.`);
+      } catch (error) {
+        assignment.status = assignment.status === "Submitted" ? "Pending" : "Submitted";
+        persist();
+        renderDashboard();
+        renderAssignments();
+        showToast(error.message);
+      }
+    }
+
+    function renderSchedule() {
+      qs("#scheduleList").innerHTML = state.schedule.map((item) => `
+        <div class="schedule-day">
+          <strong>${item.day}<br>${item.time}</strong>
+          <div>
+            <div class="item-title">${item.title}</div>
+            <div class="item-meta">${item.room}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderResources() {
+      qs("#resourceGrid").innerHTML = state.resources.map((item) => `
+        <article class="card">
+          <span class="badge">${item.type}</span>
+          <h3 style="margin-top: 12px;">${item.title}</h3>
+          <p class="item-meta">${item.description}</p>
+          <div class="resource-actions">
+            <button class="btn secondary" type="button" onclick="showToast('Opening ${item.title} in demo mode.')">Open</button>
+            <button class="btn secondary" type="button" onclick="showToast('${item.title} saved for later.')">Save</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGrades() {
+      qs("#gradeTable").innerHTML = state.grades.map((item) => `
+        <tr>
+          <td>${item.course}</td>
+          <td>${item.score}%</td>
+          <td><span class="badge success">${item.grade}</span></td>
+          <td>${item.credits}</td>
+          <td>${item.remarks}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadRegistrations() {
+      try {
+        const registrations = await apiFetch("/registrations");
+        if (registrations) {
+          state.registrations = registrations;
+          persist();
+          renderStudents();
+        }
+      } catch (error) {
+        renderStudents(error.message);
+      }
+    }
+
+    function renderStudents(errorMessage = "") {
+      const registrations = state.registrations || [];
+      const frontend = registrations.filter((student) => student.interested_course === "Frontend").length;
+      const fullStack = registrations.filter((student) => student.interested_course === "Full stack").length;
+      const backend = registrations.filter((student) => student.interested_course === "Backend").length;
+      const beginners = registrations.filter((student) => !student.prior_web_dev_understanding).length;
+
+      qs("#studentStats").innerHTML = [
+        ["Total Students", registrations.length, "Registration records"],
+        ["Frontend", frontend, "Interested students"],
+        ["Full Stack", fullStack, "Interested students"],
+        ["New Beginners", beginners, "Need foundations support"]
+      ].map(([label, value, note]) => `
+        <article class="card stat-card">
+          <div class="stat-label">${label}</div>
+          <div class="stat-value">${value}</div>
+          <div class="stat-note">${note}</div>
+        </article>
+      `).join("");
+
+      const search = qs("#studentSearch")?.value.toLowerCase() || "";
+      const course = qs("#courseFilter")?.value || "all";
+      const understanding = qs("#understandingFilter")?.value || "all";
+      const rows = registrations.filter((student) => {
+        const text = `${student.name} ${student.username} ${student.institution_name} ${student.department}`.toLowerCase();
+        const matchesSearch = text.includes(search);
+        const matchesCourse = course === "all" || student.interested_course === course;
+        const matchesUnderstanding =
+          understanding === "all" ||
+          (understanding === "yes" && student.prior_web_dev_understanding) ||
+          (understanding === "no" && !student.prior_web_dev_understanding);
+        return matchesSearch && matchesCourse && matchesUnderstanding;
+      });
+
+      if (errorMessage && registrations.length === 0) {
+        qs("#studentDirectory").innerHTML = `<tr><td colspan="7">Start the backend and connect Supabase to load student registrations. ${errorMessage}</td></tr>`;
+        return;
+      }
+
+      qs("#studentDirectory").innerHTML = rows.length ? rows.map((student) => `
+        <tr>
+          <td>${student.name}</td>
+          <td>${student.username}</td>
+          <td><span class="badge">${student.interested_course}</span></td>
+          <td>${student.institution_name}</td>
+          <td>${student.department}</td>
+          <td>${student.whatsapp_number}</td>
+          <td><span class="badge ${student.prior_web_dev_understanding ? "success" : "warning"}">${student.prior_web_dev_understanding ? "Yes" : "No"}</span></td>
+        </tr>
+      `).join("") : `<tr><td colspan="7">No student registrations match this filter.</td></tr>`;
+    }
+
+    function infoTemplate(item) {
+      return `
+        <article class="item">
+          <div class="item-row">
+            <h4 class="item-title">${item.title}</h4>
+            <span class="badge">${item.audience}</span>
+          </div>
+          <div class="item-meta">${item.category} · ${item.date}</div>
+          <p class="item-meta">${item.body}</p>
+        </article>
+      `;
+    }
+
+    function resultTemplate(item) {
+      return `
+        <article class="item">
+          <div class="item-row">
+            <h4 class="item-title">${item.student_name}</h4>
+            <span class="badge success">${item.grade || "Ungraded"}</span>
+          </div>
+          <div class="item-meta">${item.course} · ${item.score}% · Uploaded by ${item.uploaded_by || "Admin"}</div>
+          <p class="item-meta">${item.remarks || "No remarks added."}</p>
+        </article>
+      `;
+    }
+
+    function renderAdmin() {
+      const info = state.informationPosts || [];
+      const results = state.resultUploads || [];
+      const staff = state.staffMembers || [];
+      qs("#adminStats").innerHTML = [
+        ["Published Info", info.length, "Messages to students and staff"],
+        ["Uploaded Results", results.length, "Result records"],
+        ["Staff Members", staff.length, "Teaching and support team"],
+        ["Registered Students", (state.registrations || []).length, "Course interest form"]
+      ].map(([label, value, note]) => `
+        <article class="card stat-card">
+          <div class="stat-label">${label}</div>
+          <div class="stat-value">${value}</div>
+          <div class="stat-note">${note}</div>
+        </article>
+      `).join("");
+      qs("#adminInfoList").innerHTML = info.length ? info.slice(0, 5).map(infoTemplate).join("") : `<p class="muted">No information has been published yet.</p>`;
+      qs("#adminResultList").innerHTML = results.length ? results.slice(0, 5).map(resultTemplate).join("") : `<p class="muted">No results have been uploaded yet.</p>`;
+    }
+
+    function renderStaff() {
+      const staff = state.staffMembers || [];
+      const info = (state.informationPosts || []).filter((item) => item.audience === "All" || item.audience === "Staff");
+      const updates = state.staffUpdates || [];
+      qs("#staffCards").innerHTML = staff.map((member) => `
+        <article class="card">
+          <span class="badge">${member.course}</span>
+          <h3 style="margin-top: 12px;">${member.name}</h3>
+          <p class="item-meta">${member.role}</p>
+          <p class="item-meta">${member.email}<br>${member.phone}</p>
+        </article>
+      `).join("");
+      qs("#staffUpdateName").innerHTML = staff.map((member) => `<option>${member.name}</option>`).join("");
+      qs("#staffInfoList").innerHTML = info.length ? info.map(infoTemplate).join("") : `<p class="muted">No staff information available.</p>`;
+      qs("#staffUpdateList").innerHTML = updates.length ? updates.map((item) => `
+        <article class="item">
+          <div class="item-row">
+            <h4 class="item-title">${item.staff_name}</h4>
+            <span class="badge">${item.audience}</span>
+          </div>
+          <div class="item-meta">${item.course} · ${item.date}</div>
+          <p class="item-meta">${item.message}</p>
+        </article>
+      `).join("") : `<p class="muted">No staff updates yet.</p>`;
+    }
+
+    function renderProfile() {
+      qs("#profileAvatar").textContent = initials(state.profile.name);
+      qs("#profileCardName").textContent = state.profile.name;
+      qs("#profileCardMeta").textContent = `${state.profile.id} · ${state.profile.program}`;
+      qs("#profileName").value = state.profile.name;
+      qs("#profileId").value = state.profile.id;
+      qs("#profileProgram").value = state.profile.program;
+      qs("#profileEmail").value = state.profile.email;
+      qs("#profilePhone").value = state.profile.phone;
+      qs("#profileLevel").value = state.profile.level;
+    }
+
+    async function saveProfile(event) {
+      event.preventDefault();
+      const previousId = state.profile.id;
+      state.profile = {
+        name: qs("#profileName").value.trim(),
+        id: qs("#profileId").value.trim(),
+        program: qs("#profileProgram").value.trim(),
+        email: qs("#profileEmail").value.trim(),
+        phone: qs("#profilePhone").value.trim(),
+        level: qs("#profileLevel").value
+      };
+      persist();
+      renderShell();
+      try {
+        const payload = await apiFetch(`/profile/${encodeURIComponent(previousId)}`, {
+          method: "PUT",
+          body: JSON.stringify(state.profile)
+        });
+        if (payload) replaceState(payload);
+        showToast("Profile updated.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    function switchView(view) {
+      qsa(".view").forEach((panel) => panel.classList.toggle("active", panel.id === `view-${view}`));
+      qsa(".nav-button").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
+      qs("#currentViewName").textContent = view[0].toUpperCase() + view.slice(1);
+      document.body.classList.remove("nav-open");
+      if (view === "students" && (state.registrations || []).length === 0) {
+        loadRegistrations();
+      }
+    }
+
+    async function login(event) {
+      event.preventDefault();
+      state.profile.name = qs("#studentNameInput").value.trim();
+      state.profile.id = qs("#studentIdInput").value.trim();
+      state.authenticated = true;
+      try {
+        const payload = await apiFetch("/login", {
+          method: "POST",
+          body: JSON.stringify({ name: state.profile.name, id: state.profile.id })
+        });
+        if (payload) state = { ...structuredClone(defaultState), ...payload, authenticated: true };
+        persist();
+        qs("#loginScreen").classList.add("hidden");
+        qs("#appShell").classList.remove("hidden");
+        renderShell();
+        showToast("Welcome to WebForge.");
+      } catch (error) {
+        if (!API_BASE) {
+          persist();
+          qs("#loginScreen").classList.add("hidden");
+          qs("#appShell").classList.remove("hidden");
+          renderShell();
+          showToast("Welcome to WebForge demo mode.");
+        } else {
+          showToast(error.message);
+        }
+      }
+    }
+
+    function logout() {
+      state.authenticated = false;
+      persist();
+      qs("#appShell").classList.add("hidden");
+      qs("#loginScreen").classList.remove("hidden");
+      showToast("Signed out.");
+    }
+
+    async function addAnnouncement(event) {
+      event.preventDefault();
+      const announcement = {
+        title: qs("#announcementTitle").value.trim(),
+        category: qs("#announcementCategory").value,
+        body: qs("#announcementBody").value.trim(),
+        date: new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date())
+      };
+      state.announcements.unshift({ id: Date.now(), ...announcement });
+      event.currentTarget.reset();
+      persist();
+      renderDashboard();
+      renderAnnouncements();
+      try {
+        const payload = await apiFetch(`/announcements/${encodeURIComponent(state.profile.id)}`, {
+          method: "POST",
+          body: JSON.stringify(announcement)
+        });
+        if (payload) replaceState(payload);
+        showToast("Announcement added.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function publishInformation(event) {
+      event.preventDefault();
+      const post = {
+        id: Date.now(),
+        title: qs("#adminInfoTitle").value.trim(),
+        audience: qs("#adminInfoAudience").value,
+        category: qs("#adminInfoCategory").value,
+        body: qs("#adminInfoBody").value.trim(),
+        date: new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date())
+      };
+      state.informationPosts.unshift(post);
+      event.currentTarget.reset();
+      persist();
+      renderAdmin();
+      renderStaff();
+      try {
+        const payload = await apiFetch("/admin/information", {
+          method: "POST",
+          body: JSON.stringify(post)
+        });
+        if (payload) replaceState(payload);
+        showToast("Information published.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function uploadResult(event) {
+      event.preventDefault();
+      const result = {
+        id: Date.now(),
+        student_name: qs("#resultStudentName").value.trim(),
+        student_email: qs("#resultStudentEmail").value.trim(),
+        course: qs("#resultCourse").value,
+        score: Number(qs("#resultScore").value),
+        grade: qs("#resultGrade").value.trim(),
+        uploaded_by: qs("#resultUploader").value.trim(),
+        remarks: qs("#resultRemarks").value.trim(),
+        date: new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date())
+      };
+      state.resultUploads.unshift(result);
+      event.currentTarget.reset();
+      qs("#resultUploader").value = "Admin Office";
+      persist();
+      renderAdmin();
+      try {
+        const payload = await apiFetch("/admin/results", {
+          method: "POST",
+          body: JSON.stringify(result)
+        });
+        if (payload) replaceState(payload);
+        showToast("Result uploaded.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    async function sendStaffUpdate(event) {
+      event.preventDefault();
+      const update = {
+        id: Date.now(),
+        staff_name: qs("#staffUpdateName").value,
+        course: qs("#staffUpdateCourse").value.trim(),
+        audience: qs("#staffUpdateAudience").value,
+        message: qs("#staffUpdateMessage").value.trim(),
+        date: new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date())
+      };
+      state.staffUpdates.unshift(update);
+      event.currentTarget.reset();
+      qs("#staffUpdateCourse").value = "General";
+      persist();
+      renderStaff();
+      try {
+        const payload = await apiFetch("/staff/updates", {
+          method: "POST",
+          body: JSON.stringify(update)
+        });
+        if (payload) replaceState(payload);
+        showToast("Staff update sent.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    function bindEvents() {
+      qs("#loginForm").addEventListener("submit", login);
+      qs("#logoutBtn").addEventListener("click", logout);
+      qs("#mobileMenuBtn").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+      qs("#announcementForm").addEventListener("submit", addAnnouncement);
+      qs("#adminInfoForm").addEventListener("submit", publishInformation);
+      qs("#adminResultForm").addEventListener("submit", uploadResult);
+      qs("#staffUpdateForm").addEventListener("submit", sendStaffUpdate);
+      qs("#profileForm").addEventListener("submit", saveProfile);
+      qs("#announcementSearch").addEventListener("input", renderAnnouncements);
+      qs("#announcementFilter").addEventListener("change", renderAnnouncements);
+      qs("#assignmentSearch").addEventListener("input", renderAssignments);
+      qs("#assignmentFilter").addEventListener("change", renderAssignments);
+      qs("#studentSearch").addEventListener("input", () => renderStudents());
+      qs("#courseFilter").addEventListener("change", () => renderStudents());
+      qs("#understandingFilter").addEventListener("change", () => renderStudents());
+      qs("#refreshStudentsBtn").addEventListener("click", loadRegistrations);
+      qsa("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
+      qsa("[data-jump]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.jump)));
+    }
+
+    bindEvents();
+    if (state.authenticated) {
+      qs("#loginScreen").classList.add("hidden");
+      qs("#appShell").classList.remove("hidden");
+      renderShell();
+      apiFetch(`/portal/${encodeURIComponent(state.profile.id)}`)
+        .then((payload) => payload && replaceState(payload))
+        .catch(() => showToast("Using local portal data until the backend is available."));
+    }
+  </script>
+</body>
+</html>
